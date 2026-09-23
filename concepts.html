@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Concepts — AI-generated packaging concept renders by Pratik Creation, exploring design directions for hypothetical brands.">
+  <title>Concepts — Pratik Creation</title>
+  <link rel="canonical" href="https://pratikcreation.co.in/concepts">
+  <link rel="icon" type="image/svg+xml" href="images/brand/favicon.svg">
+  <link rel="icon" type="image/x-icon" href="images/brand/favicon.ico">
+  <link rel="apple-touch-icon" href="images/brand/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://pratikcreation.co.in/concepts">
+  <meta property="og:title" content="Concepts — Pratik Creation">
+  <meta property="og:description" content="Concepts — AI-generated packaging concept renders by Pratik Creation, exploring design directions for hypothetical brands.">
+  <meta property="og:image" content="https://pratikcreation.co.in/images/concepts/good-hour.png">
+  <meta property="og:site_name" content="Pratik Creation">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Concepts — Pratik Creation">
+  <meta name="twitter:description" content="Concepts — AI-generated packaging concept renders by Pratik Creation, exploring design directions for hypothetical brands.">
+  <meta name="twitter:image" content="https://pratikcreation.co.in/images/concepts/good-hour.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono&family=DM+Sans:wght@300;400;500&family=Syne:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/shared.css">
+  <style>
+    :root { --work-orange: #D2531F; }
+    .work-page { padding-top: var(--nav-h); position: relative; }
+
+    /* giant fixed "CONCEPTS" wordmark — permanent background layer, never
+       scrolls. Same mechanic as work.html's .work-giant. */
+    .work-giant {
+      position: fixed;
+      top: var(--nav-h);
+      left: 0;
+      right: 0;
+      display: flex;
+      align-items: flex-start;
+      padding-left: var(--page-pad);
+      padding-top: var(--sp-16);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(110px, 15vw, 260px);
+      line-height: 1;
+      letter-spacing: -0.03em;
+      color: var(--c-ink);
+      white-space: nowrap;
+      pointer-events: none;
+      user-select: none;
+      z-index: 0;
+      opacity: 1;
+    }
+
+    /* bold plain "+" cross accent motif */
+    .work-cross {
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--work-orange);
+      user-select: none;
+    }
+
+    .work-cross-pair {
+      position: absolute;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      pointer-events: none;
+    }
+
+    /* ── concept disclosure — the one addition work.html doesn't need.
+       Moved to the end of the page (after the CTA, before the footer)
+       and styled as a quiet footnote rather than a boxed banner, so it
+       reads as fine print, not a warning. Still plain flow text, always
+       visible, no hover/tooltip dependency. ─────────────────────────── */
+    .concepts-footnote {
+      position: relative;
+      z-index: 1;
+      max-width: 640px;
+      padding: var(--sp-32) var(--page-pad) var(--sp-80);
+    }
+
+    .concepts-footnote p {
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-weight: 300;
+      line-height: 1.65;
+      color: var(--c-muted);
+    }
+
+    .concepts-footnote p strong {
+      color: var(--c-ink);
+      font-weight: 500;
+    }
+
+    /* ── shared scroll zone: the brand list stays locked/visible in its
+       own column via position:sticky for as long as the hero image +
+       gallery column beside it is being scrolled through, then scrolls
+       away naturally once that column ends (before the CTA/footer). ── */
+    .work-scroll-zone {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: minmax(220px, 360px) 1fr;
+      column-gap: var(--sp-48);
+      padding: clamp(200px, 20vw, 320px) var(--page-pad) 0;
+    }
+
+    .work-scroll-content {
+      min-width: 0;
+    }
+
+    /* ── Zone 1: hero — huge head-image cutout ─────────────────────── */
+    .work-hero {
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      min-height: calc(100vh - var(--nav-h));
+    }
+
+    .work-hero__list {
+      position: sticky;
+      top: clamp(200px, 20vw, 320px);
+      align-self: start;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .work-hero__item {
+      display: flex;
+      align-items: baseline;
+      gap: var(--sp-16);
+      padding: var(--sp-12) 0;
+      background: none;
+      border: none;
+      text-align: left;
+      color: var(--c-ink);
+      cursor: none;
+      opacity: 0;
+      transform: translateY(24px);
+    }
+
+    .work-hero__item-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--c-muted);
+      min-width: 24px;
+      flex-shrink: 0;
+    }
+
+    .work-hero__item-title {
+      font-family: var(--font-display);
+      font-size: clamp(22px, 3vw, 38px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      transition: color 0.3s var(--ease), transform 0.3s var(--ease-out);
+    }
+
+    .work-hero__item:hover .work-hero__item-title,
+    .work-hero__item:focus-visible .work-hero__item-title,
+    .work-hero__item.is-active .work-hero__item-title {
+      color: var(--c-gold);
+      transform: translateX(8px);
+    }
+
+    .work-hero__panel {
+      position: relative;
+      width: 100%;
+      max-width: 620px;
+      height: 68vh;
+    }
+
+    .work-hero__panel-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: bottom center;
+      opacity: 0;
+      filter: drop-shadow(0 28px 44px rgba(13, 13, 13, 0.16));
+      transition: opacity 0.5s var(--ease);
+    }
+
+    .work-hero__panel-layer.visible {
+      opacity: 1;
+    }
+
+    .work-hero__panel-fallback {
+      position: absolute;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      border-radius: 2px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(22px, 3vw, 34px);
+      letter-spacing: -0.01em;
+      color: var(--c-ink);
+      text-align: center;
+      padding: var(--sp-24);
+    }
+
+    /* small always-visible "Concept" tag — overlaid on the hero panel
+       image itself, not a hover state, so it reads on touch too. */
+    .work-hero__panel-tag {
+      position: absolute;
+      top: var(--sp-16);
+      left: var(--sp-16);
+      z-index: 3;
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--c-bg);
+      background: rgba(13, 13, 13, 0.78);
+      padding: 6px 14px;
+      border-radius: 20px;
+      pointer-events: none;
+    }
+
+    @media (max-width: 1100px) {
+      .work-scroll-zone {
+        display: block;
+        padding-top: 0;
+      }
+      .work-hero__list {
+        position: static;
+        top: auto;
+        padding-top: clamp(200px, 20vw, 320px);
+      }
+      .work-hero {
+        min-height: 90vh;
+        padding-bottom: var(--sp-32);
+      }
+      .work-hero__panel { height: 55vh; max-width: none; }
+    }
+
+    /* ── Zone 2: unified scroll gallery ──────────────────────────────── */
+    .work-gallery-wrap {
+      position: relative;
+      z-index: 1;
+      padding: var(--sp-32) 0 var(--sp-64);
+    }
+
+    .work-gallery {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-auto-rows: 8px;
+      grid-auto-flow: dense;
+      column-gap: var(--sp-48);
+      row-gap: 0;
+    }
+
+    .work-gallery__entry {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: var(--sp-64);
+      opacity: 0;
+      transform: translateY(32px);
+    }
+
+    .work-gallery__entry.size-sm  { grid-column: span 1; grid-row: span 36; }
+    .work-gallery__entry.size-md  { grid-column: span 2; grid-row: span 44; }
+    .work-gallery__entry.size-lg  { grid-column: span 2; grid-row: span 54; }
+    .work-gallery__entry.size-tall{ grid-column: span 1; grid-row: span 54; }
+
+    .work-gallery__item {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      border-radius: 2px;
+      overflow: hidden;
+      background: var(--c-hover-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--sp-24);
+    }
+
+    .work-gallery__item img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 12px 20px rgba(13, 13, 13, 0.12));
+      cursor: zoom-in; /* click to enlarge — see js/lightbox.js */
+    }
+
+    .work-gallery__item::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--work-orange);
+      opacity: 0;
+      transition: opacity 0.2s var(--ease);
+      pointer-events: none;
+    }
+
+    .work-gallery__item:hover::after {
+      opacity: 0.4;
+    }
+
+    /* always-visible "Concept" tag on every gallery image — not a hover
+       state, so it's seen without interaction (incl. touch devices). */
+    .work-gallery__item-tag {
+      position: absolute;
+      top: var(--sp-12);
+      left: var(--sp-12);
+      z-index: 2;
+      font-family: var(--font-body);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--c-bg);
+      background: rgba(13, 13, 13, 0.72);
+      padding: 4px 10px;
+      border-radius: 20px;
+      pointer-events: none;
+    }
+
+    .work-gallery__caption {
+      display: flex;
+      gap: var(--sp-12);
+      align-items: baseline;
+      margin-top: var(--sp-12);
+      padding-top: var(--sp-8);
+      border-top: 1px solid var(--c-border);
+    }
+
+    .work-gallery__caption-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--c-muted);
+      flex-shrink: 0;
+    }
+
+    .work-gallery__caption-title {
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--c-ink);
+      line-height: 1.3;
+    }
+
+    .work-gallery__caption-sub {
+      font-family: var(--font-body);
+      font-size: 11px;
+      color: var(--c-muted);
+      margin-top: 2px;
+    }
+
+    @media (max-width: 700px) {
+      .work-gallery { grid-template-columns: repeat(2, 1fr); column-gap: var(--sp-24); row-gap: 0; }
+      .work-gallery__entry { margin-bottom: var(--sp-32); }
+      .work-gallery__entry.size-sm,
+      .work-gallery__entry.size-md,
+      .work-gallery__entry.size-lg,
+      .work-gallery__entry.size-tall { grid-column: span 1; grid-row: span 42; }
+      .work-gallery__item::after { display: none; } /* no hover state on touch */
+    }
+
+    @media (max-width: 900px) {
+      .work-scroll-zone { padding-left: var(--page-pad-mob); padding-right: var(--page-pad-mob); }
+      .work-giant { font-size: clamp(56px, 13vw, 96px); opacity: 0.5; padding-left: var(--page-pad-mob); padding-top: var(--sp-16); }
+      .work-cross-pair { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page-transition" style="opacity:1;pointer-events:all;position:fixed;inset:0;z-index:200;background:var(--c-bg)"></div>
+
+  <div class="cursor" aria-hidden="true">
+    <div class="cursor__dot" style="position:fixed;top:0;left:0"></div>
+    <div class="cursor__ring" style="position:fixed;top:0;left:0"></div>
+  </div>
+
+  <!-- NAV -->
+  <nav class="nav" role="navigation">
+    <a href="index.html" class="nav__logo">PRATIK<span class="nav__logo-dot">·</span>CREATION</a>
+    <ul class="nav__links" role="list">
+      <li><a href="work.html"      class="nav__link">Work</a></li>
+      <li><a href="concepts.html"  class="nav__link active">Concepts</a></li>
+      <li><a href="about.html"     class="nav__link">About</a></li>
+      <li><a href="process.html"   class="nav__link">Process</a></li>
+      <li><a href="samples.html"   class="nav__link nav__link--cta">Samples</a></li>
+    </ul>
+    <button class="nav__hamburger" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <div class="nav-overlay">
+    <button class="nav-overlay__close" aria-label="Close menu">✕</button>
+    <a href="work.html"      class="nav-overlay__link">Work</a>
+    <a href="concepts.html"  class="nav-overlay__link">Concepts</a>
+    <a href="about.html"     class="nav-overlay__link">About</a>
+    <a href="process.html"   class="nav-overlay__link">Process</a>
+    <a href="samples.html"   class="nav-overlay__link">Samples</a>
+    <span class="nav-overlay__email">hello@pratikcreation.com</span>
+  </div>
+
+  <main class="work-page">
+
+    <h1 class="work-giant">CONCEPTS</h1>
+
+    <div class="work-cross-pair" style="right: var(--page-pad); top: calc(var(--nav-h) + var(--sp-32));" aria-hidden="true">
+      <span class="work-cross">+</span>
+      <span class="work-cross">+</span>
+    </div>
+
+    <div class="work-scroll-zone">
+
+      <!-- brand list: sticky, stays locked in view for as long as the
+           hero image + gallery column beside it is being scrolled
+           through, then scrolls away once that column ends. -->
+      <div class="work-hero__list" id="workHeroList">
+
+        <button class="work-hero__item" data-project="good-hour" data-image="images/concepts/good-hour.png" data-color="#D6A243" data-label="Good Hour">
+          <span class="work-hero__item-num">01</span>
+          <span class="work-hero__item-title">Good Hour</span>
+        </button>
+
+        <button class="work-hero__item" data-project="loafer" data-image="images/concepts/loafer.png" data-color="#B5502E" data-label="Loafer">
+          <span class="work-hero__item-num">02</span>
+          <span class="work-hero__item-title">Loafer</span>
+        </button>
+
+        <button class="work-hero__item" data-project="good-measure" data-image="images/concepts/good-measure.jpg" data-color="#141414" data-label="Good Measure">
+          <span class="work-hero__item-num">03</span>
+          <span class="work-hero__item-title">Good Measure</span>
+        </button>
+
+        <button class="work-hero__item" data-project="amara" data-image="images/concepts/amara.jpg" data-color="#9CAF97" data-label="Amara">
+          <span class="work-hero__item-num">04</span>
+          <span class="work-hero__item-title">Amara</span>
+        </button>
+
+        <button class="work-hero__item" data-project="daybreak" data-image="images/concepts/daybreak.jpg" data-color="#1F4A38" data-label="Daybreak">
+          <span class="work-hero__item-num">05</span>
+          <span class="work-hero__item-title">Daybreak</span>
+        </button>
+
+        <button class="work-hero__item" data-project="pace" data-image="images/concepts/pace.jpg" data-color="#C9975A" data-label="Pace">
+          <span class="work-hero__item-num">06</span>
+          <span class="work-hero__item-title">Pace</span>
+        </button>
+
+        <button class="work-hero__item" data-project="ember" data-image="images/concepts/ember.jpg" data-color="#C1392B" data-label="Ember">
+          <span class="work-hero__item-num">07</span>
+          <span class="work-hero__item-title">Ember</span>
+        </button>
+
+        <button class="work-hero__item" data-project="eave" data-image="images/concepts/eave.jpg" data-color="#1C3350" data-label="Eave">
+          <span class="work-hero__item-num">08</span>
+          <span class="work-hero__item-title">Eave</span>
+        </button>
+
+        <button class="work-hero__item" data-project="meridian" data-image="images/concepts/meridian.jpg" data-color="#9C4B3B" data-label="Meridian">
+          <span class="work-hero__item-num">09</span>
+          <span class="work-hero__item-title">Meridian</span>
+        </button>
+
+        <button class="work-hero__item" data-project="nume" data-image="images/concepts/nume.jpg" data-color="#EDE6D8" data-label="Nume">
+          <span class="work-hero__item-num">10</span>
+          <span class="work-hero__item-title">Nume</span>
+        </button>
+
+        <button class="work-hero__item" data-project="glow" data-image="images/concepts/glow.jpg" data-color="#E2382C" data-label="[glow]">
+          <span class="work-hero__item-num">11</span>
+          <span class="work-hero__item-title">[glow]</span>
+        </button>
+
+        <button class="work-hero__item" data-project="drift" data-image="images/concepts/drift.jpg" data-color="#6FAFCB" data-label="Drift">
+          <span class="work-hero__item-num">12</span>
+          <span class="work-hero__item-title">Drift</span>
+        </button>
+
+        <button class="work-hero__item" data-project="slab" data-image="images/concepts/slab.jpg" data-color="#1A1A1A" data-label="Slab">
+          <span class="work-hero__item-num">13</span>
+          <span class="work-hero__item-title">Slab</span>
+        </button>
+
+      </div>
+
+      <div class="work-scroll-content">
+
+        <section class="work-hero">
+          <div class="work-hero__panel" aria-hidden="true">
+            <span class="work-hero__panel-tag">Concept render</span>
+            <img class="work-hero__panel-layer" src="" alt="" loading="lazy">
+            <img class="work-hero__panel-layer" src="" alt="" loading="lazy">
+            <div class="work-hero__panel-fallback"></div>
+          </div>
+        </section>
+
+        <!-- Zone 2: unified scroll gallery — all concepts mixed, no per-brand filtering. -->
+        <div class="work-gallery-wrap">
+          <div class="work-gallery" id="workGallery"></div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- CTA -->
+    <div style="padding: var(--sp-64) var(--page-pad) 0; position: relative; z-index: 1;">
+      <div class="cta-bar reveal">
+        <p class="cta-bar__text">Like what you see?</p>
+        <a href="samples.html" class="cta-bar__link">Request a sample kit →</a>
+      </div>
+    </div>
+
+    <!-- concept disclosure — quiet footnote at the end of the page,
+         after everything above has already been seen. -->
+    <div class="concepts-footnote">
+      <p><strong>Concept renders, not produced work.</strong> Everything above was generated to explore a design direction for a hypothetical brand — none of it was manufactured or shipped by Pratik Creation.</p>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer__top">
+      <div>
+        <a href="index.html" class="footer__logo">PRATIK·CREATION</a>
+        <p class="footer__tagline">Premium packaging for fashion and fragrance brands. Crafted in Mumbai. Delivered worldwide.</p>
+      </div>
+      <div>
+        <span class="footer__col-title">Work</span>
+        <div class="footer__links">
+          <a href="work.html"         class="footer__link">All projects</a>
+          <a href="concepts.html"     class="footer__link">Concepts</a>
+          <a href="work-suzao.html"   class="footer__link">Studio Suzao</a>
+          <a href="work-matiere.html" class="footer__link">MATIÈRE</a>
+        </div>
+      </div>
+      <div>
+        <span class="footer__col-title">Studio</span>
+        <div class="footer__links">
+          <a href="about.html"   class="footer__link">About</a>
+          <a href="process.html" class="footer__link">Process</a>
+          <a href="samples.html" class="footer__link">Request samples</a>
+          <a href="mailto:hello@pratikcreation.com" class="footer__link">hello@pratikcreation.com</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p class="footer__copy">© <span class="footer-year"></span> Pratik Creation. Mumbai, India · Global delivery.</p>
+      <p class="footer__est">Est. 2007</p>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/concepts-hero.js"></script>
+  <script src="js/lightbox.js"></script>
+</body>
+</html>

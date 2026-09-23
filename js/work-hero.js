@@ -125,6 +125,8 @@ document.addEventListener('DOMContentLoaded', () => {
       img.src = src;
       img.alt = alt;
       img.loading = 'lazy';
+      img.dataset.title = title;
+      img.dataset.sub = sub;
       item.appendChild(img);
 
       const caption = document.createElement('div');
