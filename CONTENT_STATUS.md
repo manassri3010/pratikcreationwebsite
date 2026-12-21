@@ -35,9 +35,8 @@ cards, canonicals, `robots.txt`, single `<h1>`s, and image `alt` text were
 all already in place from earlier work — nothing new needed there.
 
 **Known gaps, flagged not fixed (need their own pass):**
-- No explicit `width`/`height` or CSS `aspect-ratio` on any `<img>` —
-  real Core Web Vitals (CLS) risk, needs either per-image dimensions or a
-  shared-CSS change, with visual QA across pages before shipping.
+- ~~No explicit `width`/`height` or CSS `aspect-ratio` on any `<img>`~~ —
+  **resolved**, see Performance status below.
 - `work.html` has no link anywhere (static or JS) to `work-suzao.html` or
   `work-matiere.html` — both are live, in the sitemap, and linkable by
   URL, but undiscoverable by browsing from Work. A content/layout
@@ -47,6 +46,20 @@ all already in place from earlier work — nothing new needed there.
   visible copy, not just `<head>`.
 - Off-site items outside this repo entirely: Google Business Profile,
   Search Console/Bing Webmaster verification, backlink building.
+
+## Performance status (as of 2026-12-21)
+
+Every real `<img>` on every page now carries explicit `width`/`height`
+attributes (real pixel dimensions, not placeholders) — fixes a genuine
+Core Web Vitals (CLS) gap in the `.logo-marquee__item` strip on Home and
+the `.proj-window`/`.proj-window--orange`/`.proj-window--dark` "windowed
+document" images on both case-study pages (`work-suzao.html`,
+`work-matiere.html`), which previously had no reserved aspect ratio.
+Everywhere else on the site, image containers already reserved space via
+CSS `aspect-ratio` or a fixed size, so this was defensive/best-practice
+there rather than fixing a visible bug. The two JS-driven, initially-empty
+`work-hero__panel-layer` images on `work.html`/`concepts.html` are
+unaffected by design — their container is already a fixed-height box.
 
 ## Known issues (not yet resolved)
 
