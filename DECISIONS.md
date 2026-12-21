@@ -150,3 +150,44 @@ everywhere it appeared (About's trust strip, Work page's hero list —
 text only, no photo added there, since that wasn't part of what was shown
 for approval). Cambridge Apparels stays a placeholder — the only file
 found for it is a box dieline, not finished product photography.
+
+**2026-12-21 — Image width/height attributes for Core Web Vitals (CLS).**
+Follow-up to the technical SEO pass: explicit `width`/`height` attributes
+added to every real `<img>` tag site-wide (real intrinsic pixel dimensions,
+read from each file with Pillow — not guessed), so the browser can reserve
+the correct box before the image loads.
+
+Re-auditing before touching anything found the risk was smaller than first
+flagged: nearly every image container already reserves space via CSS
+`aspect-ratio` or a fixed pixel size (`.range-bento__photo`,
+`.work-tile__photo`, `.craft-tile__photo`, `.about-photo`,
+`.samples-kit-image`, `.next-project__img`, `.work-hero__panel` all already
+had this). Two **real** gaps were found and are what this change actually
+fixes:
+- `.logo-marquee__item` (Home's client-logo strip) sets a fixed `height`
+  but `width: auto` — without the attributes, the browser didn't know each
+  logo's aspect ratio until it loaded, risking a brief horizontal reflow
+  in the strip.
+- The `.proj-window` / `.proj-window--orange` / `.proj-window--dark`
+  "windowed document" pattern on both case-study pages
+  (`work-suzao.html`, `work-matiere.html`) sets `width: 100%; height: auto`
+  with no `aspect-ratio` — a real, unreserved CLS gap for the hero poster
+  and both business-card images on each page.
+
+Everywhere else, the attributes are additive/defensive (also satisfies the
+Lighthouse "image elements have explicit width/height" check even where
+CSS already prevents visible shift) and change nothing about final
+rendered size, since CSS continues to govern the actual box. The two
+JS-driven `work-hero__panel-layer` images on `work.html`/`concepts.html`
+(empty `src=""`, filled in by `work-hero.js`/`concepts-hero.js` after load)
+were deliberately left alone — their container already has a fixed
+`height: 68vh` via `position: absolute; inset: 0`, so there's no space to
+reserve and no sensible static attribute to put there.
+
+Verified with a Playwright sweep (phone 390px + desktop 1440px, all 10
+pages): no broken images, single `<h1>`, no horizontal scroll. Took
+full-page screenshots of `work-suzao.html` and `work-matiere.html` (the two
+pages where the fix actually changes browser behavior, scrolled through
+first to trigger their scroll-reveal animations) to confirm no visual
+regression — all images render at their correct aspect ratio, nothing
+stretched or squished.

@@ -7,7 +7,7 @@ actually in the page (`Confirm: …` / `Proof: …`), so this file and the
 pages themselves should never disagree.
 
 Hosting: Cloudflare Pages/Workers, deployed from this repo's `main` branch
-(`wrangler.jsonc`). Last reviewed: 2026-10-27.
+(`wrangler.jsonc`). Last reviewed: 2026-12-21.
 
 ## Pages
 
@@ -23,6 +23,20 @@ Hosting: Cloudflare Pages/Workers, deployed from this repo's `main` branch
 | work-matiere (MATIÈRE project) | `work-matiere.html` | Live, fully built | none known |
 | work-suzao (Studio Suzao project) | `work-suzao.html` | Live, fully built | none known |
 | 404 | `404.html` | Live, fully built | none known |
+
+## Performance status (as of 2026-12-21)
+
+Every real `<img>` on every page now carries explicit `width`/`height`
+attributes (real pixel dimensions, not placeholders) — fixes a genuine
+Core Web Vitals (CLS) gap in the `.logo-marquee__item` strip on Home and
+the `.proj-window`/`.proj-window--orange`/`.proj-window--dark` "windowed
+document" images on both case-study pages (`work-suzao.html`,
+`work-matiere.html`), which previously had no reserved aspect ratio.
+Everywhere else on the site, image containers already reserved space via
+CSS `aspect-ratio` or a fixed size, so this was defensive/best-practice
+there rather than fixing a visible bug. The two JS-driven, initially-empty
+`work-hero__panel-layer` images on `work.html`/`concepts.html` are
+unaffected by design — their container is already a fixed-height box.
 
 ## Known issues (not yet resolved)
 
