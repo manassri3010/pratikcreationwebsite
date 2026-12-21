@@ -373,6 +373,75 @@
       margin-top: 2px;
     }
 
+    /* ── full case study link-out — MATIÈRE is the one concept render
+       with its own deep-dive page; nothing on this page linked to it
+       before, so it was undiscoverable by browsing. ────────────────── */
+    .concepts-casestudy {
+      position: relative;
+      z-index: 1;
+      padding: 0 var(--page-pad) var(--sp-64);
+    }
+
+    .concepts-casestudy__eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--c-muted);
+      margin-bottom: var(--sp-16);
+    }
+
+    .concepts-casestudy__card {
+      display: flex;
+      align-items: center;
+      gap: var(--sp-32);
+      padding: var(--sp-24);
+      border: 1px solid var(--c-border);
+      border-radius: var(--radius-tile);
+      text-decoration: none;
+      color: var(--c-ink);
+      transition: background 0.2s;
+    }
+
+    .concepts-casestudy__card:hover { background: var(--c-hover-bg); }
+
+    .concepts-casestudy__img {
+      width: 140px;
+      height: 101px;
+      flex-shrink: 0;
+      border-radius: 4px;
+      overflow: hidden;
+      background: #C8C0B2;
+    }
+
+    .concepts-casestudy__img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .concepts-casestudy__title {
+      font-family: var(--font-display);
+      font-size: clamp(20px, 2.6vw, 30px);
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      margin-bottom: var(--sp-8);
+    }
+
+    .concepts-casestudy__desc {
+      font-family: var(--font-body);
+      font-size: 14px;
+      color: var(--c-muted);
+      max-width: 48ch;
+      line-height: 1.6;
+    }
+
+    .concepts-casestudy__arrow {
+      display: inline-block;
+      margin-top: var(--sp-16);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--work-orange);
+    }
+
     @media (max-width: 700px) {
       .work-gallery { grid-template-columns: repeat(2, 1fr); column-gap: var(--sp-24); row-gap: 0; }
       .work-gallery__entry { margin-bottom: var(--sp-32); }
@@ -387,6 +456,9 @@
       .work-scroll-zone { padding-left: var(--page-pad-mob); padding-right: var(--page-pad-mob); }
       .work-giant { font-size: clamp(56px, 13vw, 96px); opacity: 0.5; padding-left: var(--page-pad-mob); padding-top: var(--sp-16); }
       .work-cross-pair { display: none; }
+      .concepts-casestudy { padding: 0 var(--page-pad-mob) var(--sp-48); }
+      .concepts-casestudy__card { flex-direction: column; align-items: flex-start; }
+      .concepts-casestudy__img { width: 100%; height: auto; aspect-ratio: 1240 / 900; max-width: 320px; }
     }
   </style>
 
@@ -579,6 +651,22 @@
     <div class="concepts-footnote">
       <p><strong>Concept renders, not produced work.</strong> Everything above was generated to explore a design direction for a hypothetical brand — none of it was manufactured or shipped by Pratik Creation.</p>
     </div>
+
+    <!-- full case study — MATIÈRE is the one concept render explored in
+         full depth on its own page (see Zone 2 above for the photo wall). -->
+    <section class="concepts-casestudy">
+      <p class="concepts-casestudy__eyebrow">Explored in full</p>
+      <a class="concepts-casestudy__card" href="work-matiere.html">
+        <div class="concepts-casestudy__img">
+          <img src="images/projects/matiere/hero.png" width="1240" height="900" alt="MATIÈRE No. 07 — full document spread" loading="lazy">
+        </div>
+        <div>
+          <p class="concepts-casestudy__title">MATIÈRE — Concept render</p>
+          <p class="concepts-casestudy__desc">A concept render exploring fragrance packaging with blind deboss and gold foil. Not produced or shipped work.</p>
+          <span class="concepts-casestudy__arrow">View the full render →</span>
+        </div>
+      </a>
+    </section>
 
   </main>
 
