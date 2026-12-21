@@ -7,7 +7,7 @@ actually in the page (`Confirm: …` / `Proof: …`), so this file and the
 pages themselves should never disagree.
 
 Hosting: Cloudflare Pages/Workers, deployed from this repo's `main` branch
-(`wrangler.jsonc`). Last reviewed: 2026-10-27.
+(`wrangler.jsonc`). Last reviewed: 2026-12-21.
 
 ## Pages
 
@@ -23,6 +23,30 @@ Hosting: Cloudflare Pages/Workers, deployed from this repo's `main` branch
 | work-matiere (MATIÈRE project) | `work-matiere.html` | Live, fully built | none known |
 | work-suzao (Studio Suzao project) | `work-suzao.html` | Live, fully built | none known |
 | 404 | `404.html` | Live, fully built | none known |
+
+## SEO status (as of 2026-12-21)
+
+Technical foundation shipped: every indexable page (all except `404.html`,
+which stays `noindex`) carries `Organization` JSON-LD, and every sub-page
+also carries a `BreadcrumbList` matching the real nav hierarchy.
+`sitemap.xml` now lists all 9 indexable pages including `concepts.html`,
+which had been live but unlisted. Per-page meta descriptions, OG/Twitter
+cards, canonicals, `robots.txt`, single `<h1>`s, and image `alt` text were
+all already in place from earlier work — nothing new needed there.
+
+**Known gaps, flagged not fixed (need their own pass):**
+- No explicit `width`/`height` or CSS `aspect-ratio` on any `<img>` —
+  real Core Web Vitals (CLS) risk, needs either per-image dimensions or a
+  shared-CSS change, with visual QA across pages before shipping.
+- `work.html` has no link anywhere (static or JS) to `work-suzao.html` or
+  `work-matiere.html` — both are live, in the sitemap, and linkable by
+  URL, but undiscoverable by browsing from Work. A content/layout
+  decision (what the link card looks like), not a technical one.
+- On-page keyword/copy work (buyer-search-intent terms in headings/body)
+  — explicitly held back pending a separate go-ahead, since it touches
+  visible copy, not just `<head>`.
+- Off-site items outside this repo entirely: Google Business Profile,
+  Search Console/Bing Webmaster verification, backlink building.
 
 ## Known issues (not yet resolved)
 
