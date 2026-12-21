@@ -151,14 +151,54 @@ text only, no photo added there, since that wasn't part of what was shown
 for approval). Cambridge Apparels stays a placeholder — the only file
 found for it is a box dieline, not finished product photography.
 
+**2026-12-21 — Technical SEO foundation.** Manas asked for an SEO plan;
+after reviewing it, asked to start with the technical fixes first (on-page
+copy/content changes held back for a separate go-ahead). An audit found the
+site already had per-page meta descriptions, OG/Twitter cards, canonicals,
+`robots.txt`, a working `sitemap.xml`, a single `<h1>` per page, `alt` text
+on every image, and `noindex` already on `404.html` — so this pass covers
+only what was actually missing:
+- `concepts.html` added to `sitemap.xml` (it existed on the site but was
+  never listed — `lastmod` set to 2026-09-23, the date it actually shipped,
+  per the existing log above).
+- `Organization` JSON-LD added to every indexable page (not `404.html`,
+  which stays `noindex`) — name, url, logo, `foundingDate: "2007"`, the
+  real email/phone/Instagram/LinkedIn already live elsewhere on the site,
+  and a partial `PostalAddress` (Mumbai, IN only — no street address exists
+  anywhere in the project to confirm, so none was invented).
+- `BreadcrumbList` JSON-LD added to every sub-page, matching the real nav
+  hierarchy (`work-suzao.html` and `work-matiere.html` nest under Work,
+  matching how their own nav already marks "Work" active).
+- Verified with a Playwright sweep (phone 390px + desktop 1440px, all 10
+  pages): single `<h1>`, no horizontal scroll, and valid JSON (checked with
+  Python's `json.loads`, since invalid JSON-LD doesn't throw a browser
+  console error the way bad JS would). `work.html`/`concepts.html` showed
+  console errors from this environment's sandbox blocking
+  `cdnjs.cloudflare.com` (their GSAP CDN script) — pre-existing, unrelated
+  to this change, confirmed by checking those same `<script src>` lines
+  predate this PR.
+
+**Deliberately not done in this pass** (flagged to Manas as separate,
+higher-risk follow-ups, not folded in here):
+- Explicit `width`/`height` (or CSS `aspect-ratio`) on `<img>` tags for
+  Core Web Vitals/CLS — real gap (zero `aspect-ratio` rules exist in
+  `css/shared.css` today), but fixing it site-wide means either measuring
+  every image's real pixel dimensions or touching shared layout CSS, which
+  deserves its own branch and visual QA rather than riding along with a
+  head-only change.
+- `work.html` doesn't actually link to `work-suzao.html` or
+  `work-matiere.html` anywhere (confirmed by grep — not even via JS) — an
+  internal-linking/content gap, not a technical one, left for the on-page
+  SEO pass.
+
 **2026-12-21 — Image width/height attributes for Core Web Vitals (CLS).**
-Follow-up to the technical SEO pass: explicit `width`/`height` attributes
-added to every real `<img>` tag site-wide (real intrinsic pixel dimensions,
-read from each file with Pillow — not guessed), so the browser can reserve
-the correct box before the image loads.
+Follow-up to the technical SEO pass above: explicit `width`/`height`
+attributes added to every real `<img>` tag site-wide (real intrinsic pixel
+dimensions, read from each file with Pillow — not guessed), so the browser
+can reserve the correct box before the image loads.
 
 Re-auditing before touching anything found the risk was smaller than first
-flagged: nearly every image container already reserves space via CSS
+flagged above: nearly every image container already reserves space via CSS
 `aspect-ratio` or a fixed pixel size (`.range-bento__photo`,
 `.work-tile__photo`, `.craft-tile__photo`, `.about-photo`,
 `.samples-kit-image`, `.next-project__img`, `.work-hero__panel` all already

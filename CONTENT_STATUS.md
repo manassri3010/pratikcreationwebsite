@@ -24,6 +24,29 @@ Hosting: Cloudflare Pages/Workers, deployed from this repo's `main` branch
 | work-suzao (Studio Suzao project) | `work-suzao.html` | Live, fully built | none known |
 | 404 | `404.html` | Live, fully built | none known |
 
+## SEO status (as of 2026-12-21)
+
+Technical foundation shipped: every indexable page (all except `404.html`,
+which stays `noindex`) carries `Organization` JSON-LD, and every sub-page
+also carries a `BreadcrumbList` matching the real nav hierarchy.
+`sitemap.xml` now lists all 9 indexable pages including `concepts.html`,
+which had been live but unlisted. Per-page meta descriptions, OG/Twitter
+cards, canonicals, `robots.txt`, single `<h1>`s, and image `alt` text were
+all already in place from earlier work — nothing new needed there.
+
+**Known gaps, flagged not fixed (need their own pass):**
+- ~~No explicit `width`/`height` or CSS `aspect-ratio` on any `<img>`~~ —
+  **resolved**, see Performance status below.
+- `work.html` has no link anywhere (static or JS) to `work-suzao.html` or
+  `work-matiere.html` — both are live, in the sitemap, and linkable by
+  URL, but undiscoverable by browsing from Work. A content/layout
+  decision (what the link card looks like), not a technical one.
+- On-page keyword/copy work (buyer-search-intent terms in headings/body)
+  — explicitly held back pending a separate go-ahead, since it touches
+  visible copy, not just `<head>`.
+- Off-site items outside this repo entirely: Google Business Profile,
+  Search Console/Bing Webmaster verification, backlink building.
+
 ## Performance status (as of 2026-12-21)
 
 Every real `<img>` on every page now carries explicit `width`/`height`
