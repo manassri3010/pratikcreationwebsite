@@ -305,6 +305,75 @@
       margin-top: 2px;
     }
 
+    /* ── full case study link-out — Studio Suzao is a real, finished
+       client project with its own deep-dive page; nothing on this page
+       linked to it before, so it was undiscoverable by browsing. ────── */
+    .work-casestudy {
+      position: relative;
+      z-index: 1;
+      padding: 0 var(--page-pad) var(--sp-64);
+    }
+
+    .work-casestudy__eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--c-muted);
+      margin-bottom: var(--sp-16);
+    }
+
+    .work-casestudy__card {
+      display: flex;
+      align-items: center;
+      gap: var(--sp-32);
+      padding: var(--sp-24);
+      border: 1px solid var(--c-border);
+      border-radius: var(--radius-tile);
+      text-decoration: none;
+      color: var(--c-ink);
+      transition: background 0.2s;
+    }
+
+    .work-casestudy__card:hover { background: var(--c-hover-bg); }
+
+    .work-casestudy__img {
+      width: 140px;
+      height: 198px;
+      flex-shrink: 0;
+      border-radius: 4px;
+      overflow: hidden;
+      background: #B5AD9E;
+    }
+
+    .work-casestudy__img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .work-casestudy__title {
+      font-family: var(--font-display);
+      font-size: clamp(20px, 2.6vw, 30px);
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      margin-bottom: var(--sp-8);
+    }
+
+    .work-casestudy__desc {
+      font-family: var(--font-body);
+      font-size: 14px;
+      color: var(--c-muted);
+      max-width: 48ch;
+      line-height: 1.6;
+    }
+
+    .work-casestudy__arrow {
+      display: inline-block;
+      margin-top: var(--sp-16);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--work-orange);
+    }
+
     @media (max-width: 700px) {
       .work-gallery { grid-template-columns: repeat(2, 1fr); column-gap: var(--sp-24); row-gap: 0; }
       .work-gallery__entry { margin-bottom: var(--sp-32); }
@@ -319,6 +388,9 @@
       .work-scroll-zone { padding-left: var(--page-pad-mob); padding-right: var(--page-pad-mob); }
       .work-giant { font-size: clamp(56px, 13vw, 96px); opacity: 0.5; padding-left: var(--page-pad-mob); padding-top: var(--sp-16); }
       .work-cross-pair { display: none; }
+      .work-casestudy { padding: 0 var(--page-pad-mob) var(--sp-48); }
+      .work-casestudy__card { flex-direction: column; align-items: flex-start; }
+      .work-casestudy__img { width: 100%; height: auto; aspect-ratio: 7 / 10; max-width: 240px; }
     }
   </style>
 
@@ -450,6 +522,22 @@
       </div>
 
     </div>
+
+    <!-- full case study — Studio Suzao, a real finished client project
+         with its own deep-dive page (see Zone 2 above for the photo wall). -->
+    <section class="work-casestudy">
+      <p class="work-casestudy__eyebrow">Full case study</p>
+      <a class="work-casestudy__card" href="work-suzao.html">
+        <div class="work-casestudy__img">
+          <img src="images/projects/suzao/hero.png" width="1414" height="2000" alt="Studio Suzao brand identity print" loading="lazy">
+        </div>
+        <div>
+          <p class="work-casestudy__title">Studio Suzao — Brand identity print</p>
+          <p class="work-casestudy__desc">Business cards and brand identity print with soft-touch lamination and spot UV, produced for a China-based client.</p>
+          <span class="work-casestudy__arrow">View full case study →</span>
+        </div>
+      </a>
+    </section>
 
   </main>
 
