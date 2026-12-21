@@ -9,6 +9,26 @@ pages themselves should never disagree.
 Hosting: Cloudflare Pages/Workers, deployed from this repo's `main` branch
 (`wrangler.jsonc`). Last reviewed: 2026-12-21.
 
+## On-page copy status (as of 2026-12-21)
+
+Last item from the original SEO advisory list. Added buyer-search-intent
+product-type/location terms to visible copy on three pages — all
+rephrasing of existing, already-true claims, nothing invented:
+- `index.html` hero subhead now names "custom packaging manufactured in
+  Mumbai, India".
+- `about.html` intro paragraph now names the four product types (rigid
+  boxes, hang tags, woven labels, paper bags) — this page's body copy
+  previously never named a product type at all.
+- `process.html` now has a one-line intro under its H1 naming the same
+  four product types — this page previously had no subhead at all.
+
+Deliberately left as-is: `samples.html` (subhead is about judging the kit
+itself, not naming product lines, and its contents are still an open
+`Proof:` item); `work.html`/`concepts.html` (H1 is a stylistic wordmark,
+keyword signal already comes from the brand list/gallery/case-study
+cards); `work-suzao.html`/`work-matiere.html` (already name client,
+product and location directly in their own intro meta rows).
+
 ## Pages
 
 | Page | File | Status | Open items |
@@ -39,9 +59,8 @@ all already in place from earlier work — nothing new needed there.
   **resolved**, see Performance status below.
 - ~~`work.html` has no link anywhere to `work-suzao.html` or
   `work-matiere.html`~~ — **resolved 2026-12-21**, see below.
-- On-page keyword/copy work (buyer-search-intent terms in headings/body)
-  — explicitly held back pending a separate go-ahead, since it touches
-  visible copy, not just `<head>`.
+- ~~On-page keyword/copy work (buyer-search-intent terms in headings/body)~~
+  — **resolved 2026-12-21**, see "On-page copy status" above.
 - Off-site items outside this repo entirely: Google Business Profile,
   Search Console/Bing Webmaster verification, backlink building.
 
