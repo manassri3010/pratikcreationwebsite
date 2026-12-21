@@ -231,3 +231,36 @@ pages where the fix actually changes browser behavior, scrolled through
 first to trigger their scroll-reveal animations) to confirm no visual
 regression — all images render at their correct aspect ratio, nothing
 stretched or squished.
+
+**2026-12-21 — Case-study link-out cards on Work and Concepts.** Last of
+the three SEO follow-ups: `work.html` and `concepts.html` had no link
+anywhere (static or JS) to `work-suzao.html` or `work-matiere.html` — both
+full pages existed, were in the sitemap, and were linkable by direct URL,
+but undiscoverable by browsing from either page.
+
+Split the fix by what each project actually is, rather than bolting both
+onto one page:
+- **Studio Suzao** is a real, finished client project → added a "Full case
+  study" link card to `work.html`, right after the main product-photo
+  gallery and before the footer.
+- **MATIÈRE** is explicitly a concept render (its own page already says
+  "Not produced or shipped work") → added an "Explored in full" link card
+  to `concepts.html` instead, after the existing concept-renders disclosure
+  footnote and before the footer, matching how the page already frames
+  itself.
+
+Each card is a fresh, page-prefixed component (`.work-casestudy`,
+`.concepts-casestudy`) written in that page's own `<style>` block per the
+house convention, rather than reusing `work-suzao.html`'s `.next-project`
+classes across pages. Visual language mirrors `.next-project` (thumbnail +
+title + one-line description + arrow, same border/hover/spacing tokens)
+since that pattern already reads well for this exact job. MATIÈRE's
+description text was copied verbatim from `work-matiere.html`'s own
+existing, already-approved meta description — no new copy invented.
+
+Verified with a Playwright sweep (phone 390px + desktop 1440px, all 10
+pages: single `<h1>`, no horizontal scroll, no broken images) and full-page
+screenshots of both pages at both widths — card renders cleanly, stacks
+correctly on mobile, thumbnail crops without distortion, sits comfortably
+above the giant background wordmark watermark used throughout this page
+family.

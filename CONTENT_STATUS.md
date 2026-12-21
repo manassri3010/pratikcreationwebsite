@@ -14,8 +14,8 @@ Hosting: Cloudflare Pages/Workers, deployed from this repo's `main` branch
 | Page | File | Status | Open items |
 |---|---|---|---|
 | Home | `index.html` | Live, fully built | Cambridge Apparels work-tile photo — still a placeholder, only a box dieline exists for it (not finished product photography), see Known issues; Teamo and "UK Brand" work-tile items **resolved 2026-10-27** — real product photos live, UK Brand renamed to Rawayat by Mannat; "Available now" chip list for Connected (`Confirm: which are available now`); shipping countries (`Confirm: countries`); Pantone matching process (`Confirm: Pantone matching process`); dieline/artwork support details (`Confirm: dieline and artwork support`); batch QC description (`Confirm: batch QC`); "usual way" lead-time figure, if one exists (`Confirm: typical range`) |
-| Work | `work.html` | Live, fully built | UK brand name **resolved 2026-10-27** — renamed to Rawayat by Mannat (text only; this page's own Zone 1 head-image panel and Zone 2 scroll gallery don't show Teamo/Rawayat photos yet — only the Home work-tile grid was shown for approval and shipped, see Known issues for the natural follow-up) |
-| Concepts | `concepts.html` | Live, fully built | none known |
+| Work | `work.html` | Live, fully built | UK brand name **resolved 2026-10-27** — renamed to Rawayat by Mannat (text only; this page's own Zone 1 head-image panel and Zone 2 scroll gallery don't show Teamo/Rawayat photos yet — only the Home work-tile grid was shown for approval and shipped, see Known issues for the natural follow-up); no link to `work-suzao.html` **resolved 2026-12-21** — added a "Full case study" link card |
+| Concepts | `concepts.html` | Live, fully built | no link to `work-matiere.html` **resolved 2026-12-21** — added an "Explored in full" link card |
 | Process | `process.html` | Live, fully built | shipping countries, Pantone matching, dieline/artwork support, batch QC — same four items as Home (shared copy) |
 | About | `about.html` | Live, fully built | UK brand name **resolved 2026-10-27** — renamed to Rawayat by Mannat in the trust-strip text (still no logo image here, see Known issues); trust strip still uses the old 4-name text placeholder style — not yet updated to the real logo marquee used on Home (2026-10-13 decision), pending a call on whether to bring it in line |
 | Samples | `samples.html` | Live, fully built | kit contents list (`Proof: kit contents`); response-time commitment (`Proof: response time`); **sample-request delivery inbox not reconfirmed since the 2026-10-13 email switch — see Known Issues below** |
@@ -37,10 +37,8 @@ all already in place from earlier work — nothing new needed there.
 **Known gaps, flagged not fixed (need their own pass):**
 - ~~No explicit `width`/`height` or CSS `aspect-ratio` on any `<img>`~~ —
   **resolved**, see Performance status below.
-- `work.html` has no link anywhere (static or JS) to `work-suzao.html` or
-  `work-matiere.html` — both are live, in the sitemap, and linkable by
-  URL, but undiscoverable by browsing from Work. A content/layout
-  decision (what the link card looks like), not a technical one.
+- ~~`work.html` has no link anywhere to `work-suzao.html` or
+  `work-matiere.html`~~ — **resolved 2026-12-21**, see below.
 - On-page keyword/copy work (buyer-search-intent terms in headings/body)
   — explicitly held back pending a separate go-ahead, since it touches
   visible copy, not just `<head>`.
@@ -60,6 +58,16 @@ CSS `aspect-ratio` or a fixed size, so this was defensive/best-practice
 there rather than fixing a visible bug. The two JS-driven, initially-empty
 `work-hero__panel-layer` images on `work.html`/`concepts.html` are
 unaffected by design — their container is already a fixed-height box.
+
+## Internal linking status (as of 2026-12-21)
+
+`work.html` and `concepts.html` previously had no link anywhere to
+`work-suzao.html` or `work-matiere.html` — both pages were live and in the
+sitemap, but undiscoverable by browsing. Fixed by adding one link card to
+each, matched to what the linked project actually is rather than treating
+them identically: `work.html` → Studio Suzao ("Full case study", a real
+client project) and `concepts.html` → MATIÈRE ("Explored in full", a
+concept render, consistent with how that page already frames itself).
 
 ## Known issues (not yet resolved)
 
