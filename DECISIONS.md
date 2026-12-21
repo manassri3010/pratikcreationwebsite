@@ -264,3 +264,48 @@ screenshots of both pages at both widths — card renders cleanly, stacks
 correctly on mobile, thumbnail crops without distortion, sits comfortably
 above the giant background wordmark watermark used throughout this page
 family.
+
+**2026-12-21 — On-page SEO copy pass (buyer-search-intent terms).** Final
+item from the original SEO advisory list: technical SEO and image CLS were
+already done; this is the one that touches visible copy, so it waited for
+its own go-ahead.
+
+Audited every page's visible headings/body text (not just `<head>` meta)
+for product-type and location keyword coverage. Found two real gaps and
+made three small, conservative edits — no new facts, numbers, or claims,
+only rephrasing/extending sentences that were already true:
+
+- **`index.html`** hero subhead: added "custom packaging manufactured in
+  Mumbai, India" — the location claim already exists verbatim on
+  `about.html` and in this site's own JSON-LD `Organization` block, so
+  nothing new was asserted, just surfaced higher up the page.
+- **`about.html`** intro paragraph: this page's only body copy never once
+  named a product type (relied entirely on `<meta>` for that signal) —
+  added "rigid boxes, hang tags, woven labels and paper bags", reusing the
+  exact phrasing already established on `index.html`'s hero rather than
+  inventing new wording for the same four categories.
+- **`process.html`**: this page had no subhead under its H1 at all and
+  never named what's being manufactured — added a one-line `sec-sub` intro
+  reusing the same four product-type terms, framed around what this page
+  is actually about (how a packaging brief moves from idea to delivery).
+
+Deliberately left unchanged:
+- **`samples.html`**: its subhead is about judging materials/finishes/print
+  quality via the kit itself, not about naming product lines — forcing the
+  same phrase in here would read as repetition rather than information.
+  Its "What's inside" copy is still an open `Proof: kit contents` flag, so
+  there's nothing confirmed yet to add keywords around either.
+- **`work.html` / `concepts.html`**: H1 is a large stylistic wordmark
+  ("WORK" / "CONCEPTS"); real keyword signal on these pages already comes
+  from the brand list, gallery, and the case-study link cards added in the
+  previous PR — adding prose here would fight the page's visual language
+  for no real gain.
+- **`work-suzao.html` / `work-matiere.html`**: already carry strong,
+  specific keyword signal naturally (client, product, and location named
+  directly in the intro meta rows) — nothing to add.
+
+Verified with a Playwright sweep (phone 390px + desktop 1440px, the three
+changed pages): single `<h1>`, no horizontal scroll, no console errors
+(besides the known pre-existing `cdnjs.cloudflare.com` block). Took
+screenshots of each changed page at both widths to confirm the new copy
+reads naturally and doesn't disrupt layout.
